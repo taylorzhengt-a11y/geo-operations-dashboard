@@ -1,0 +1,43 @@
+header{gap:clamp(18px,2.65vw,60px)}
+nav{gap:clamp(10px,1.65vw,40px)}
+.calendar{--line:#263954}
+.calendar .toolbar .row{flex-wrap:wrap}
+.calTotals{display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;background:linear-gradient(115deg,#13233b,#0f1a2c);border:1px solid var(--edge);border-radius:12px;margin-bottom:var(--gap);padding:18px 0}
+.calTotals button,.calProgress{padding:0 1.65vw;border-right:1px solid var(--line);border-radius:0;justify-content:space-between;color:#bbcade;font-size:15px}
+.calTotals button:hover,.calTotals button.focused{color:var(--cyan);background:#172b44}
+.calTotals strong{font-size:30px;line-height:1.4}
+.calProgress{border:0}
+.calProgress .progress{font-size:14px;color:var(--cyan)}
+.calLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,28vw,530px);gap:var(--gap);align-items:start}
+.calNav,.calLegend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.calNav{padding:18px 0 14px}
+.calNav h2{font-size:17px}
+.weekScroll{overflow:auto}
+.weekGrid,.monthGrid{display:grid;gap:7px}
+.weekGrid{min-width:710px;grid-template-columns:1.22fr repeat(7,1fr)}
+.monthGrid{grid-template-columns:repeat(7,1fr)}
+.weekday{color:#aec3df;font-weight:500;font-size:14px;text-align:center;padding:9px 0}
+.weekday.light,.weekday:hover{color:var(--cyan)}
+.who{display:grid;gap:6px;align-content:center}
+.calCell{display:flex;align-items:stretch;justify-content:center;flex-direction:column;text-align:left;gap:6px;background:#142238;min-height:clamp(88px,11.3vh,152px);padding:10px clamp(7px,.8vw,18px);border:1px solid #22354e;border-radius:8px;color:#a9bdd9}
+.calCell.behind{background:#312132;border-color:#623243}
+.calCell.picked,.calCell:hover{border-color:#2acfec;background:linear-gradient(135deg,#16425b,#112940);box-shadow:inset 0 0 18px #36e6ff09}
+.calCell.picked .calCount b,.calCell.picked .dateNum{color:#5beaff}
+.calCount b{font-size:21px;color:var(--fg)}
+.calHint,.noPlan{font-size:13px}
+.bands{display:flex;height:5px;border-radius:5px;overflow:hidden;background:#52647c}
+.calLegend{justify-content:flex-start;gap:20px;margin:18px 0 10px;font-size:14px;color:#aec1da}
+.monthGrid .calCell{min-height:86px;gap:2px;padding:6px 10px}
+.monthGrid .calHint{display:none}
+.monthGrid .calCount b{font-size:16px}
+.dateNum{color:#96adcb;font-size:14px}
+.dayList{max-height:clamp(438px,60vh,810px);overflow:auto;margin-top:8px;scrollbar-width:thin;scrollbar-color:#314765 transparent}
+.taskDay .seg button{flex:1;padding-inline:4px}
+.dailyRow{width:100%;padding:13px 4px;border:0;border-bottom:1px solid #22354d;text-align:left;background:none;border-radius:0}
+.dailyRow .cut{font-size:15px}
+.dailyRow small{display:block;margin-top:3px;white-space:normal}
+.dailyRow:hover{background:#192e47}
+.calFooter{margin:14px 0;color:#9aacc7;font-size:14px}
+@media(max-width:1240px){header .time,header .sep{display:none}.calLayout{grid-template-columns:minmax(0,1fr) 335px}.weekGrid{min-width:660px}.calNav h2{font-size:15px}.calNav .row{gap:6px}.calendar .panel{padding-inline:12px}}
+@media(max-width:1120px){nav button{font-size:14px}.calLayout{grid-template-columns:1fr}.dayList{max-height:55vh}.calendar .toolbar .row{gap:7px}.weekGrid{min-width:700px}}
+@media(max-width:680px){nav{gap:15px}.calendar .toolbar>.row:last-child{justify-content:flex-start}.calendar select{padding-left:7px;padding-right:24px;background-position:right 6px center}.calendar .primary{padding-inline:9px}.calTotals{grid-template-columns:repeat(4,1fr);padding:11px 0;row-gap:10px}.calTotals button{flex-direction:column;gap:2px;font-size:13px}.calTotals strong{font-size:22px}.calProgress{display:flex;align-items:center;gap:12px;font-size:13px;padding:0 14px}.calProgress .progress{flex:1}.calProgress{grid-column:1/-1}.calNav{padding-top:12px}.calNav>div{width:100%;justify-content:space-between}.monthGrid{gap:3px}.monthGrid .calCell{min-height:60px;padding:4px;align-items:center}.monthGrid .calCount,.noPlan{font-size:12px}.monthGrid .calCount b{font-size:13px}.monthGrid .bands{width:94%}.monthGrid .dateNum{font-size:12px}.calLegend{gap:9px;font-size:13px}.weekGrid{min-width:650px}.weekGrid .who,.weekGrid>.weekday:first-child{position:sticky;left:0;background:#111e32;z-index:1}.calNav h2{font-size:14px}.taskDay{scroll-margin:12px}}
