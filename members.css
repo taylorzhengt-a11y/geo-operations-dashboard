@@ -1,0 +1,41 @@
+header{gap:2vw}
+nav{gap:clamp(8px,1.25vw,30px)}
+.actions{gap:12px}
+.switcher{font-weight:600;background:#12324a;color:#6fe5ff;border:1px solid #225675;padding:7px 12px}
+.bossTag{font-size:14px;color:var(--cyan)}
+.personLink{text-decoration:none;color:#dcf5ff;display:inline-flex;width:fit-content;border-radius:5px}
+.personLink .name{font-weight:500}
+.personLink:hover,.personLink:focus{color:var(--cyan)}
+.personLink .name:after{content:'';height:5px;width:5px;transform:rotate(45deg);border-right:1px solid #759abb;border-top:1px solid #759abb}
+.selectPeople{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choose{background:#14253d;padding:18px 12px;justify-content:space-between}
+.choose small{display:block;text-align:left;margin:8px 0 0 41px}
+.calCell.dayOff,.calCell.dayOff:hover{cursor:default;align-items:center;color:#869ab4;border-color:#213047;box-shadow:none;font-size:14px;background:repeating-linear-gradient(135deg,#0f1929 0 7px,#131f32 7px 8px)}
+.calCell.dayOff .dateNum,.weekend,.weekend:hover{color:#8497b2}
+.monthGrid .calCell.dayOff{align-items:start}
+.personal .ava{width:48px;height:48px;font-size:20px}
+.personal .toolbar{padding:23px 0}
+.personalCards{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.personalCard{background:linear-gradient(125deg,#14243d,#0e192a);align-items:start;flex-direction:column;gap:4px;color:#d0def2;font-size:15px;border-radius:12px;border-color:var(--edge);padding:17px 22px}
+.personalCard.selected{background:linear-gradient(125deg,#17344c,#0e1d34);border-color:#296785}
+.personalCard strong{font:600 clamp(32px,2.6vw,48px)/1.4 Arial}
+.personalGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(455px,1fr);gap:var(--gap);margin-top:var(--gap)}
+.personalGrid>.panel{display:flex;flex-direction:column;min-height:0}
+.personalGrid>.stack{align-content:start}
+.myTabs{display:flex;border-bottom:1px solid var(--edge);overflow:auto;flex-shrink:0;gap:17px}
+.myTabs button{font-size:14px;color:#adbfda;background:transparent;border:none;padding:8px 0 10px;border-bottom:2px solid transparent;border-radius:0}
+.myTabs button:hover,.myTabs .on{color:var(--cyan);border-color:var(--cyan)}
+.personalRows{overflow:auto;max-height:clamp(375px,51vh,770px);scrollbar-color:#395476 transparent;scrollbar-width:thin}
+.personalRows .dailyRow{gap:14px;padding:15px 5px}
+.personalRows .dailyRow:last-child{border-bottom:0}
+.personalRows .calSymbol{padding:9px;border-radius:10px;background:#1a2a44}
+.personalRows .cut{margin-bottom:5px;font-size:16px}
+.personalWeek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.personalWeek .calCell{padding:10px;gap:5px;min-width:0}
+.myOutput{width:100%;display:grid;grid-template-columns:104px 1fr 74px;gap:12px;padding:10px 4px;text-align:right;background:none;border:none}
+.myOutput .track{height:7px}
+.myOutput:hover{background-color:#1a2a42}
+@media(max-width:1350px){header .time,header .sep{display:none}.personalGrid{grid-template-columns:minmax(0,1.4fr) minmax(432px,1fr)}}
+@media(max-width:1180px){.brand{font-size:17px;gap:6px}.brand b{font-size:19px}.brand svg{width:32px}.actions{gap:6px}.myTabs{gap:10px}.personalCard{padding:13px 14px}.personalWeek .calCell{padding:9px 6px}}
+@media(max-width:1050px){.personalGrid{grid-template-columns:1fr}.personal .toolbar .row{width:auto}.personal .toolbar{gap:12px;padding-block:15px}}
+@media(max-width:680px){.personalCards{grid-template-columns:1fr 1fr}.personalCard{white-space:normal;padding:11px;min-width:0;text-align:left}.personalCard small{font-size:12px}.personal .toolbar>.row:last-child{width:100%}.personalWeek{gap:4px}.personalWeek .calCell{padding:8px 4px;font-size:13px;text-align:center}.personalWeek .calCount b{font-size:16px}.personalWeek .calHint{font-size:11px;white-space:normal}.personal .ava{width:37px;height:37px}.selectPeople{grid-template-columns:1fr}.myTabs{gap:13px}.actions .switcher,.actions .tiny{padding:5px 7px;font-size:13px}.actions{gap:2px}.brand svg{width:25px}.brand{font-size:15px}.brand b{font-size:16px}.personalRows .calSymbol{display:none}.personalRows .dailyRow{gap:6px}.calendar .monthGrid .calCell.dayOff{align-items:center;font-size:12px}.bossTag{font-size:12px}.toolbar>.row:first-child{flex-wrap:wrap}.personalRows .cut{font-size:14px}header:has(+main .personal){padding-bottom:10px}}

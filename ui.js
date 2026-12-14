@@ -26,21 +26,23 @@ progress=(a,b,c)=>`<div class="progress"><div class="track"><b style="width:${b?
 inf=(a,b)=>'<div class="between"><span class="mut">'+a+'</span><strong>'+b+'</strong></div>',
 names=['运营总览','任务管理','内容与渠道','GEO 监测','运营复盘','运营作战日历'],periods=['今日','本周','本月','自定义','昨日'],stages=['待审核','已审核','已发布','已收录','AI 已引用'],symbols=['file','send','book','link','test']
 function head(){
- $('header').innerHTML=`<div class="brand"><svg viewBox="0 0 44 44" width="40" height="40"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#2af4ff"/><stop offset="1" stop-color="#3175ff"/></linearGradient></defs><path fill="url(#lg)" d="M22 1 41 12 32 17 22 11 12 17 12 28 22 34 32 28 32 25 22 30 15 26 40 13 40 33 22 43 3 32 3 12Z"/><path fill="#63faff" d="M3 12 22 1 30 6 12 17Z"/></svg><span><b>GEO</b> 运营驾驶舱</span></div><nav>${[0,5,1,2,3,4].map(i=>btn(names[i],'go('+i+')',page===i?'on':'')).join('')}</nav><div class="actions"><span class="mut time">2026.12.13　周日</span><span class="sep"></span>${btn(ic('gear',21),'settings()','icon','数据与设置')}${btn(ic(document.fullscreenElement?'exit':'full',20),'full()','icon','切换全屏')}</div>`
+ if(page===6){personalHead();return}
+ $('header').innerHTML=`<div class="brand"><svg viewBox="0 0 44 44" width="40" height="40"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#2af4ff"/><stop offset="1" stop-color="#3175ff"/></linearGradient></defs><path fill="url(#lg)" d="M22 1 41 12 32 17 22 11 12 17 12 28 22 34 32 28 32 25 22 30 15 26 40 13 40 33 22 43 3 32 3 12Z"/><path fill="#63faff" d="M3 12 22 1 30 6 12 17Z"/></svg><span><b>GEO</b> 运营驾驶舱</span></div><nav>${[0,5,1,2,3,4].map(i=>btn(names[i],'go('+i+')',page===i?'on':'')).join('')}</nav><div class="actions"><span class="mut time">12.14 周一</span>${btn('优化师看板','chooseMember()','switcher')}<span class="sep"></span>${btn(ic('gear',21),'settings()','icon','数据与设置')}${btn(ic(document.fullscreenElement?'exit':'full',20),'full()','icon','切换全屏')}</div>`
 }
 function toolbar(){
  let order=[0,1,2,3]
- return `<div class="toolbar"><div class="row">${ic('build',22,'var(--cyan)')}<h1>成都远辰汽车集团</h1>${badge('模拟数据','#95b4d8')}</div><div class="row"><div class="seg">${order.map(i=>btn(i===3?ic('cal',15)+(period===3?md(start)+' – '+md(finish):'自定义'):periods[i],i===3?'dates()':'period='+i+';limit=35;render()',period===i?'on':'')).join('')}</div>${[btn(ic('plus',18)+'新建任务','edit()','primary'),btn(ic('plus',18)+'新建任务','edit()','primary'),btn(ic('plus',18)+'新增文章','newArticle()','primary'),btn('监测计划','schedule()','primary'),btn(ic('down')+'导出复盘','downloadReport()','primary')][page]}</div></div>`
+ return `<div class="toolbar"><div class="row">${ic('build',22,'var(--cyan)')}<h1>成都远辰汽车集团</h1><span class="bossTag">主管看板</span>${badge('模拟数据','#95b4d8')}</div><div class="row"><div class="seg">${order.map(i=>btn(i===3?ic('cal',15)+(period===3?md(start)+' – '+md(finish):'自定义'):periods[i],i===3?'dates()':'period='+i+';limit=35;render()',period===i?'on':'')).join('')}</div>${[btn(ic('plus',18)+'新建任务','edit()','primary'),btn(ic('plus',18)+'新建任务','edit()','primary'),btn(ic('plus',18)+'新增文章','newArticle()','primary'),btn('监测计划','schedule()','primary'),btn(ic('down')+'导出复盘','downloadReport()','primary')][page]}</div></div>`
 }
 function pathLine(pts){
  return pts.map(([x,y],i)=>{if(!i)return 'M'+x+','+y;let [px,py]=pts[i-1],d=(x-px)*.42;return 'C'+(px+d)+','+py+' '+(x-d)+','+y+' '+x+','+y}).join(' ')
 }
 function gradient(id,c){return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".32"/><stop offset="1" stop-color="${c}" stop-opacity=".01"/></linearGradient></defs>`}
 function spark(k){
- let vals=Array.from({length:12},(_,i)=>db.tasks.filter(t=>t.k===k&&t.done===range()[1]-11+i).length),mx=Math.max(...vals,1),min=Math.min(...vals),points=vals.map((v,i)=>[i*10,44-36*(v-min)/Math.max(1,mx-min)]),p=pathLine(points),c=colors[k]
- return `<svg class="spark" viewBox="-2 0 117 56" preserveAspectRatio="none"><title>截至所选日期的近 12 天产出</title>${gradient('s'+k,c)}<path d="${p}V56H0Z" fill="url(#s${k})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="110" cy="${points[11][1]}" r="2.8" fill="${c}"/></svg>`
+ let vals=pastWorkDays(range()[1],12).map(d=>workTasks().filter(t=>t.k===k&&t.done===d).length),mx=Math.max(...vals,1),min=Math.min(...vals),points=vals.map((v,i)=>[i*10,44-36*(v-min)/Math.max(1,mx-min)]),p=pathLine(points),c=colors[k]
+ return `<svg class="spark" viewBox="-2 0 117 56" preserveAspectRatio="none"><title>截至所选日期的近 12 个工作日产出</title>${gradient('s'+k,c)}<path d="${p}V56H0Z" fill="url(#s${k})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="110" cy="${points[11][1]}" r="2.8" fill="${c}"/></svg>`
 }
 function metrics(){
+ if(period===3&&!pastWorkDays(finish,1).some(d=>d>=start))return '<div class="note">所选日期为周末休假，不统计任务进度。</div>'
  let a=counts(),g=goal(period)
  return '<div class="cards">'+kinds.map((s,k)=>`<button class="metric" style="--tone:${colors[k]}" onclick="go(1);kind=${k};stat=2;render()"><span class="row">${ic(symbols[k],20,colors[k])}${s}</span><strong>${a[k]}</strong><span class="mut">${units[k]}</span><div class="small">${period===3?'计划':'目标'} ${g[k]}　<span style="color:${colors[k]}">${pct(a[k],g[k])}</span></div>${spark(k)}</button>`).join('')+'</div>'
 }
@@ -51,10 +53,11 @@ function chartPanel(monitor=false){
 function draw(){
  let box=$('.chart');if(!box)return
  let w=box.clientWidth,h=box.clientHeight,geo=page===3,dates=Array.from({length:span},(_,i)=>range()[1]-span+1+i),values=dates.map(d=>{
- let ts=db.tasks.filter(t=>t.done===d),as=db.answers.filter(a=>a.d===d&&matchQ(a.q))
- return geo?[a=>a.hit,a=>a.rank].map(f=>as.length?Math.round(as.filter(f).length/as.length*100):null):[1,0].map(k=>d< -59?null:ts.filter(t=>t.k===k).length)
+ let ts=workTasks().filter(t=>t.done===d),as=db.answers.filter(a=>a.d===d&&matchQ(a.q))
+ return geo?[a=>a.hit,a=>a.rank].map(f=>as.length?Math.round(as.filter(f).length/as.length*100):null):[1,0].map(k=>d< -59||!isWorkday(d)?null:ts.filter(t=>t.k===k).length)
  }),max=geo?100:Math.max(4,Math.ceil(Math.max(...values.flat())/4)*4),left=geo?46:30,b=h-30,right=w-23,step=(right-left)/(span-1),x=i=>left+i*step,y=v=>b-v/max*(b-13)
  let s='<svg aria-label="截至 '+iso(dates.at(-1))+' 的趋势图" role="img">'
+ if(!geo)dates.forEach((d,i)=>{if(!isWorkday(d))s+='<rect x="'+(x(i)-step*.46)+'" y="10" width="'+(step*.92)+'" height="'+(b-10)+'" fill="#829cc70a"/><text x="'+x(i)+'" y="'+(b-12)+'" text-anchor="middle" font-size="12" fill="#8598b1">休</text>'})
  for(let i=0;i<=4;i++){let v=i*max/4;s+=`<path d="M${left} ${y(v)}H${right}" stroke="#2b3b53" stroke-dasharray="4 5"/><text x="${left-12}" y="${y(v)+4}" fill="#95a9c4" text-anchor="end" font-size="13">${v}${geo?'%':''}</text>`}
  dates.forEach((d,i)=>{let inc=Math.ceil(56/step);if(i===span-1||i%inc===0&&span-1-i>=inc*.8)s+=`<text x="${x(i)}" y="${h-5}" fill="#95a9c4" font-size="13" text-anchor="middle">${md(d)}</text>`})
  ;['#27ddfb','#9884ff'].forEach((c,k)=>{
@@ -69,14 +72,15 @@ function draw(){
   })
  })
  box.innerHTML=s+'<path id="guide" stroke="#7791b5" stroke-dasharray="3 3"/></svg>'
- box.onpointermove=e=>{let i=Math.min(span-1,Math.max(0,Math.round((e.clientX-box.getBoundingClientRect().left-left)/step))),t=$('#tip');$('#guide').setAttribute('d','M'+x(i)+' 8V'+b);t.style.cssText='display:block;left:'+Math.min(innerWidth-184,e.clientX+12)+'px;top:'+Math.min(innerHeight-120,e.clientY+12)+'px';t.innerHTML=iso(dates[i])+values[i].map((v,k)=>'<div style="color:'+['#27ddfb','#ac9aff'][k]+'">'+(geo?['品牌提及率','推荐率']:['内容发布','原创文章'])[k]+'　'+(v==null?'暂无数据':v+(geo?'%':[' 篇次',' 篇'][k]))+'</div>').join('')}
+ box.onpointermove=e=>{let i=Math.min(span-1,Math.max(0,Math.round((e.clientX-box.getBoundingClientRect().left-left)/step))),t=$('#tip');$('#guide').setAttribute('d','M'+x(i)+' 8V'+b);t.style.cssText='display:block;left:'+Math.min(innerWidth-184,e.clientX+12)+'px;top:'+Math.min(innerHeight-120,e.clientY+12)+'px';t.innerHTML=iso(dates[i])+values[i].map((v,k)=>'<div style="color:'+['#27ddfb','#ac9aff'][k]+'">'+(geo?['品牌提及率','推荐率']:['内容发布','原创文章'])[k]+'　'+(v==null?(!geo&&!isWorkday(d)?'休假':'暂无数据'):v+(geo?'%':[' 篇次',' 篇'][k]))+'</div>').join('')}
  box.onpointerleave=()=>{$('#tip').style.display='none';$('#guide')?.removeAttribute('d')}
 }
 function alerts(items){return items.map(a=>`<div class="alert"><span class="square" style="--tone:${a.tone}">${ic(a.icon)}</span><div class="grow"><span class="cut">${esc(a.title)}</span><small>${people[a.o]}　<span style="color:${a.tone}">${a.n}</span></small></div>${btn('处理',"issue('"+a.id+"')",'tiny')}</div>`).join('')||'<div class="empty">当前没有待处理异常</div>'}
 function team(){
- return panel('团队执行进度',table(['成员','主要方向','进行中任务','完成 / 计划','完成率'],people.map((p,i)=>{
- let list=db.tasks.filter(t=>t.owner===i&&inside(t.due)),a=list.filter(t=>t.state===2).length,t=list.find(t=>t.state===1)
- return tr([ava(i),roles[i],'<span class="cut" style="max-width:15vw">'+esc(t?.title||'—')+'</span>',a+' / '+list.length,progress(a,list.length,colors[i])],'go(1);owner='+i+';render()')
+ if(period===3&&pastWorkDays(finish,1)[0]<start)return panel('团队执行进度','<div class="empty">周末休假</div>')
+ return panel('团队执行进度',table(['成员 · 个人看板','主要方向','进行中任务','完成 / 计划','完成率'],people.map((p,i)=>{
+ let list=workTasks().filter(t=>t.owner===i&&planInside(t.due)),a=list.filter(t=>t.state===2).length,t=list.find(t=>t.state===1)
+ return tr([memberLink(i),roles[i],'<span class="cut" style="max-width:15vw">'+esc(t?.title||'—')+'</span>',a+' / '+list.length,progress(a,list.length,colors[i])],'openMember('+i+')')
  })),btn('任务明细','go(1)','link'))
 }
 function targets(){
@@ -92,7 +96,7 @@ function tasksView(){
  return metrics()+'<div class="subbar">'+filter(kinds,kind,'kind','类型')+filter(people,owner,'owner','成员')+filter(statusList.concat('已逾期'),stat,'stat','状态')+findBox()+btn('全部未完成','future()')+btn('设置目标','goals()')+'</div><div id="results">'+taskList()+'</div>'
 }
 function taskList(){
- let list=db.tasks.filter(t=>(stat===2?inside(t.done):stat===3?t.due<0&&t.state!==2:inside(t.due))&&(stat<0||stat===3||stat===t.state)&&(owner<0||owner===t.owner)&&(kind<0||kind===t.k)&&t.title.includes(query.trim())).reverse().sort((a,b)=>a.state-b.state)
+ let list=workTasks().filter(t=>(stat===2?inside(t.done):stat===3?isLate(t):planInside(t.due))&&(stat<0||stat===3||stat===t.state)&&(owner<0||owner===t.owner)&&(kind<0||kind===t.k)&&t.title.includes(query.trim())).reverse().sort((a,b)=>a.state-b.state)
  return panel('任务明细 '+badge(list.length),table(['任务名称','类型','负责人','截止日期','完成日期','状态','操作'],list.slice(0,limit).map(t=>{
  let late=t.due<(t.done??0)
  return tr(['<span class="cut" style="max-width:30vw">'+esc(t.title)+'</span>',kinds[t.k],ava(t.owner),iso(t.due),t.done==null?'—':iso(t.done),badge(late?(t.state===2?'逾期完成':'已逾期'):statusList[t.state],late?'var(--red)':['var(--gold)',colors[0],colors[3]][t.state]),t.state===2?'查看':'编辑'],'edit('+t.id+')')
@@ -112,22 +116,24 @@ function articleList(){
 function refreshList(){$('#results').innerHTML=page===1?taskList():articleList()}
 const goalHit=a=>a.hit,rec=a=>a.rank>0,quoted=a=>a.cite!=null
 function monitor(){
- let xs=samples(),base=db.answers.filter(a=>a.d===-56&&matchQ(a.q)),used=base.filter(a=>xs.some(v=>v.q===a.q&&v.p===a.p)),common=used.map(a=>xs.filter(v=>v.q===a.q&&v.p===a.p)).map(v=>v.filter(goalHit).length/v.length),avg=common.length?sum(common,v=>v)/common.length:0,diff=used.length?Math.round(100*(avg-used.filter(goalHit).length/used.length)):null
- let cardsTop=cards(['有效回答','品牌提及率','品牌推荐率','自有内容引用率','提及率较首次基线'],[xs.length,rate(xs,goalHit),rate(xs,rec),rate(xs,quoted),diff===null?'—':(diff>0?'+':'')+diff+' pp'],[new Set(xs.map(a=>a.q)).size+' 个问题',xs.filter(goalHit).length+' 条提及',xs.filter(rec).length+' 条明确推荐',xs.filter(quoted).length+' 条引用已发布链接','10/18 · 同题同平台等权'])
+ let xs=samples(),base=db.answers.filter(a=>a.d===(db.baseline??-56)&&matchQ(a.q)),used=base.filter(a=>xs.some(v=>v.q===a.q&&v.p===a.p)),common=used.map(a=>xs.filter(v=>v.q===a.q&&v.p===a.p)).map(v=>v.filter(goalHit).length/v.length),avg=common.length?sum(common,v=>v)/common.length:0,diff=used.length?Math.round(100*(avg-used.filter(goalHit).length/used.length)):null
+ let cardsTop=cards(['有效回答','品牌提及率','品牌推荐率','自有内容引用率','提及率较首次基线'],[xs.length,rate(xs,goalHit),rate(xs,rec),rate(xs,quoted),diff===null?'—':(diff>0?'+':'')+diff+' pp'],[new Set(xs.map(a=>a.q)).size+' 个问题',xs.filter(goalHit).length+' 条提及',xs.filter(rec).length+' 条明确推荐',xs.filter(quoted).length+' 条引用已发布链接',md(db.baseline??-56)+' · 同题同平台等权'])
  return cardsTop+'<div class="subbar">'+sel(lines,biz,'biz=+this.value;topic=-1;render()','业务线',true)+sel(topics.map(t=>t[0]),topic,'topic=+this.value;biz=topic<0?-1:Math.floor(topic/4);render()','关键词',true)+btn('查看 AI 回答','evidence()')+btn('指标说明','definitions()')+'</div><div class="grid">'+chartPanel(true)+panel('竞品提及率','<div class="stack" style="margin:15px 0">'+brands.map((s,i)=>{let n=xs.filter(a=>i?a.rivals[i-1]:a.hit).length;return '<div>'+inf(s,n+' / '+xs.length)+progress(n,xs.length,colors[i])+'</div>'}).join('')+'</div>','<small>同一回答可提及多家</small>')+'</div><div class="stack" style="margin-top:var(--gap)">'+panel('平台表现',table(['平台','有效回答','提及率','推荐率','推荐前三率','自有内容引用率','回答证据'],platforms.map((s,i)=>{let v=xs.filter(a=>a.p===i);return tr([s,v.length,rate(v,goalHit),rate(v,rec),rate(v,a=>rec(a)&&a.rank<=3),rate(v,quoted),'查看'],'evidence('+i+')')})))+panel('关键词与问题',table(['业务线','关键词','监测问题','频次','有效回答','提及率','推荐率','优化建议'],topics.map(([kw,q],i)=>{if(!matchQ(i))return '';let v=xs.filter(a=>a.q===i);return tr([lines[Math.floor(i/4)],kw,q,freqName(db.freq[i]),v.length,rate(v,goalHit),rate(v,rec),!v.length?'暂无样本':v.filter(goalHit).length/v.length<.45?badge('补充业务信源',colors[4]):v.filter(rec).length/v.length<.4?'补充对比依据':'持续观察'],'question('+i+')')}).filter(Boolean)),'<small>成都范围 · 点击查看详情</small>')+'</div>'
 }
 const freqName=n=>({1:'每日',7:'每周',30:'每 30 天'})[n]
 function reportData(){
- let done=completed(),ts=db.tasks.filter(t=>inside(t.due)),ps=pubsIn(),xs=samples(),g=goal(period)
+ let done=completed(),ts=workTasks().filter(t=>inside(t.due)),ps=pubsIn(),xs=samples(),g=goal(period)
  return [['复盘周期',dateRange()],['实际完成',done.length+' 项'],['到期任务完成',ts.filter(t=>t.state===2).length+' / '+ts.length],['按时完成',ts.filter(t=>t.done!=null&&t.done<=t.due).length+' / '+ts.length],['阅读量',num(sum(ps,p=>p.reads))],['互动量',num(sum(ps,p=>p.likes))],['链接收录率',rate(ps,p=>p.indexed)],['有效回答',xs.length],['品牌提及率',rate(xs,goalHit)],['品牌推荐率',rate(xs,rec)],['自有内容引用率',rate(xs,quoted)],...kinds.map((s,k)=>[s,counts()[k]+' / '+g[k]]),...people.map((p,i)=>[p,done.filter(t=>t.owner===i).length+' 项'])]
 }
 function report(){
+ if(period===3&&pastWorkDays(finish,1)[0]<start)return panel('运营复盘','<div class="empty">周末休假，不计算任务达成率。自动监测结果可在 GEO 监测查看。</div>')
  let r=reportData(),tasks=completed(),g=goal(period),c=counts()
  return cards(['实际完成','到期任务完成','按时完成','链接收录率','品牌提及率'],[1,2,3,6,8].map(i=>r[i][1]))+'<div class="grid">'+panel('分类完成情况',table(['类型','实际完成',period===3?'到期计划':'目标','达成率'],kinds.map((s,i)=>tr([s,c[i]+units[i],g[i],progress(c[i],g[i],colors[i])]))),btn('调整目标','goals()','link'))+panel('传播与监测','<div class="stack">'+r.slice(4,11).map(v=>inf(...v)).join('')+'</div>')+'</div><div class="stack" style="margin-top:var(--gap)">'+panel('成员产出明细',table(['成员',...kinds,'实际完成','逾期交付'],people.map((p,i)=>{let v=tasks.filter(t=>t.owner===i);return tr([ava(i),...kinds.map((_,k)=>v.filter(t=>t.k===k).length),v.length,v.filter(t=>t.done>t.due).length])})))+panel('复盘重点','<div class="note">'+kinds.map((s,i)=>g[i]>c[i]?s+'还差 '+(g[i]-c[i])+units[i]:'').filter(Boolean).join('，').replace(/^$/,'各项计划均已达成')+'。当前有 '+issues().length+' 组待处理事项。内容传播与 AI 表现同期变化仅供分析，不能直接归因于发布量。</div>',btn('查看异常','allIssues()','link'))+'</div>'
 }
 function render(){
- $('#tip').style.display='none';head();$('main').innerHTML=page===5?calendarView():toolbar()+[home,tasksView,contentView,monitor,report][page]();draw()
+ $('#tip').style.display='none';head();$('main').innerHTML=page===6?personalView():page===5?calendarView():toolbar()+[home,tasksView,contentView,monitor,report][page]();draw()
 }
 function go(i){
- if(i===5||location.hash==='#calendar')history.replaceState(null,'',location.pathname+location.search+(i===5?'#calendar':''))
+ const hash=i===6?'#member/'+(member+1):i===5?'#calendar':''
+ if(hash!==location.hash)history.pushState(null,'',location.pathname+location.search+hash)
  page=i;kind=owner=stat=biz=channel=topic=-1;stage=0;query='';limit=35;closeD();render();window.scrollTo(0,0)}
